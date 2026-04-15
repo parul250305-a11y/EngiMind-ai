@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Database Integration | EngiMind AI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    color:white;
+    line-height:1.7;
+}
+
+/* NAVBAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    padding:25px 8%;
+}
+
+.nav-links{
+    display:flex;
+    gap:25px;
+    list-style:none;
+}
+
+.nav-links a{
+    color:#cbd5e1;
+    text-decoration:none;
+}
+
+/* MAIN */
+.container{
+    padding:80px 8%;
+}
+
+h1{
+    font-size:40px;
+    margin-bottom:20px;
+}
+
+h2{
+    margin-top:50px;
+    margin-bottom:15px;
+    color:#38bdf8;
+}
+
+p{
+    color:#cbd5e1;
+    max-width:900px;
+}
+
+/* CARD */
+.card{
+    background:#1e293b;
+    padding:25px;
+    margin-top:20px;
+    border-radius:15px;
+}
+
+/* CODE BLOCK */
+.code{
+    background:#0f172a;
+    padding:20px;
+    border-radius:10px;
+    margin-top:15px;
+    font-family:monospace;
+    overflow-x:auto;
+    color:#38bdf8;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div>EngiMind AI</div>
+    <ul class="nav-links">
+        <li><a href="index1.html">Home</a></li>
+        <li><a href="upload.html">Upload</a></li>
+        <li><a href="ask.html">Ask AI</a></li>
+        <li><a href="exam.html">Exam Generator</a></li>
+        <li><a href="about.html">About</a></li>
+    </ul>
+</nav>
+
+<!-- MAIN -->
+<div class="container">
+
+<h1>📊 Database Integration (MySQL)</h1>
+<h2>An Advance version of EngiMind🚀</h2>
+
+<p>
+This project can be upgraded to a full-scale system by integrating a database. 
+Currently, files are stored locally, but using a database allows structured storage, search, and scalability.
+</p>
+
+<!-- WHY DATABASE -->
+<h2>🚀 Why Use Database?</h2>
+
+<div class="card">
+<p>
+• Store uploaded PDFs permanently<br>
+• Add search and filtering features<br>
+• Track upload date and subject<br>
+• Enable future features like login system<br>
+</p>
+</div>
+
+<!-- MYSQL TABLE -->
+<h2>🗂 MySQL Table Structure</h2>
+
+<div class="card">
+<p>We create a table to store file information:</p>
+
+<div class="code">
+CREATE TABLE uploads (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    filename VARCHAR(255),
+    subject VARCHAR(100),
+    upload_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+</div>
+</div>
+
+<!-- PYTHON CONNECTION -->
+<h2>🔗 Connect MySQL with Flask</h2>
+
+<div class="card">
+<p>Install MySQL connector:</p>
+
+<div class="code">
+pip install mysql-connector-python
+</div>
+
+<p>Connect database in Python:</p>
+
+<div class="code">
+import mysql.connector
+
+db = mysql.connector.connect(
+    host="localhost",
+    user="root",
+    password="yourpassword",
+    database="engimind"
+)
+
+cursor = db.cursor()
+</div>
+</div>
+
+<!-- INSERT DATA -->
+<h2>📥 Insert File Data</h2>
+
+<div class="card">
+
+<div class="code">
+query = "INSERT INTO uploads (filename, subject) VALUES (%s, %s)"
+values = (file.filename, subject)
+
+cursor.execute(query, values)
+db.commit()
+</div>
+
+</div>
+
+<!-- FETCH DATA -->
+<h2>📤 Fetch Uploaded Files</h2>
+
+<div class="card">
+
+<div class="code">
+cursor.execute("SELECT * FROM uploads")
+files = cursor.fetchall()
+</div>
+
+</div>
+
+<!-- FUTURE -->
+<h2>🔮 Future Improvements</h2>
+
+<div class="card">
+<p>
+• User login system<br>
+• File search and filters<br>
+• Cloud storage integration<br>
+• AI-powered recommendations<br>
+</p>
+</div>
+
+</div>
+
+</body>
+</html>

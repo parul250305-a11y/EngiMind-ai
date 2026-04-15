@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exam Generator | EngiMind AI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    color:white;
+    font-family:'Poppins',sans-serif;
+    margin:0;
+}
+
+/* NAV */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    padding:20px 8%;
+}
+
+.nav-links{
+    display:flex;
+    gap:20px;
+    list-style:none;
+}
+
+.nav-links a{
+    color:#cbd5e1;
+    text-decoration:none;
+}
+
+/* MAIN */
+.container{
+    padding:80px 8%;
+    text-align:center;
+}
+
+input, select{
+    width:300px;
+    padding:15px;
+    border-radius:15px;
+    border:none;
+    margin:10px;
+    background:#0f172a;
+    color:white;
+}
+
+button{
+    padding:15px 30px;
+    border-radius:30px;
+    border:none;
+    background:#38bdf8;
+    color:#0f172a;
+    cursor:pointer;
+}
+
+/* OUTPUT */
+.output{
+    margin-top:40px;
+    background:#0f172a;
+    padding:30px;
+    border-radius:20px;
+    display:none;
+    text-align:left;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div>EngiMind AI</div>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="ask.html">Ask AI</a></li>
+        <li><a href="upload.html">Upload</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="database.html">Database</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+
+    <h1>Exam Question Generator</h1>
+
+    <input type="text" id="topic" placeholder="Enter Topic">
+
+    <br>
+
+    <select id="difficulty">
+        <option>Easy</option>
+        <option>Medium</option>
+        <option>Hard</option>
+    </select>
+
+    <br>
+
+    <button onclick="generateQuestions()">Generate Questions</button>
+
+    <div class="output" id="outputBox">
+        <h3>Generated Questions:</h3>
+        <div id="questionsText"></div>
+    </div>
+
+</div>
+
+<script>
+async function generateQuestions(){
+
+    const topic = document.getElementById("topic").value;
+    const difficulty = document.getElementById("difficulty").value;
+
+    if(topic === ""){
+        alert("Enter topic");
+        return;
+    }
+
+    const response = await fetch("http://127.0.0.1:5000/generate-questions", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            topic: topic,
+            difficulty: difficulty
+        })
+    });
+
+    const data = await response.json();
+
+    document.getElementById("outputBox").style.display = "block";
+    document.getElementById("questionsText").innerHTML = data.questions;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ask AI | EngiMind AI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    color:white;
+    scroll-behavior:smooth;
+}
+
+/* NAVBAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:25px 8%;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:700;
+}
+
+.logo span{
+    color:#38bdf8;
+}
+
+.nav-links{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#cbd5e1;
+}
+
+/* HERO */
+.hero{
+    padding:100px 8%;
+    text-align:center;
+}
+
+.hero img{
+    width:180px;
+    margin-bottom:30px;
+    filter:drop-shadow(0px 0px 25px rgba(56,189,248,0.6));
+}
+
+.hero h1{
+    font-size:42px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    color:#cbd5e1;
+    max-width:600px;
+    margin:auto;
+}
+
+/* ASK SECTION */
+.ask-section{
+    padding:80px 8%;
+    background:#1e293b;
+    border-top-left-radius:40px;
+    border-top-right-radius:40px;
+}
+
+textarea{
+    width:100%;
+    padding:20px;
+    border-radius:15px;
+    border:none;
+    background:#0f172a;
+    color:white;
+    min-height:120px;
+    margin-bottom:20px;
+    resize:none;
+}
+
+select{
+    width:100%;
+    padding:15px;
+    border-radius:15px;
+    border:none;
+    background:#0f172a;
+    color:white;
+    margin-bottom:20px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border-radius:30px;
+    border:none;
+    background:#38bdf8;
+    color:#0f172a;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    opacity:0.85;
+}
+
+button:active{
+    transform:scale(0.95);
+}
+
+/* LOADER */
+.loader{
+    display:none;
+    margin:30px auto;
+    border:6px solid #334155;
+    border-top:6px solid #38bdf8;
+    border-radius:50%;
+    width:50px;
+    height:50px;
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+    100%{transform:rotate(360deg);}
+}
+
+/* ANSWER SECTION */
+.answer-section{
+    display:none;
+    margin-top:40px;
+    padding:30px;
+    background:#0f172a;
+    border-radius:20px;
+    line-height:1.8;
+    animation:fadeIn 0.5s ease-in-out;
+}
+
+.answer-section h3{
+    color:#38bdf8;
+    margin-bottom:15px;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:40px;
+    color:#94a3b8;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">EngiMind <span>AI</span></div>
+
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="upload.html">Upload</a></li>
+        <li><a href="exam.html">Exam Generator</a></li>
+        <li><a href="database.html">Database</a></li>
+        <li><a href="about.html">About</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <img src="https://cdn-icons-png.flaticon.com/512/4712/4712100.png">
+    <h1>Ask Anything. Get Smart Answers.</h1>
+    <p>Type your engineering doubt and get clear, structured and exam-ready explanations instantly.</p>
+</section>
+
+<!-- ASK SECTION -->
+<section class="ask-section">
+
+    <textarea id="question" placeholder="Ask your question here..."></textarea>
+
+    <select id="subject">
+        <option value="">Select Subject</option>
+        <option>AI</option>
+        <option>Robotics</option>
+        <option>Mechanical</option>
+        <option>Microcontroller</option>
+    </select>
+
+    <button onclick="askAI()">Ask AI</button>
+
+    <div class="loader" id="loader"></div>
+
+    <div class="answer-section" id="answerSection">
+        <h3>AI Answer:</h3>
+        <div id="answerText"></div>
+    </div>
+
+</section>
+
+<footer>
+    © 2026 EngiMind AI | Built for Engineering Students 🚀
+</footer>
+
+<script>
+async function askAI(){
+
+    const question = document.getElementById("question").value;
+    const subject = document.getElementById("subject").value;
+
+    if(question === "" || subject === ""){
+        alert("Please enter question and select subject.");
+        return;
+    }
+
+    document.getElementById("loader").style.display = "block";
+    document.getElementById("answerSection").style.display = "none";
+
+    try {
+        const response = await fetch("http://127.0.0.1:5000/ask", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                question: question,
+                subject: subject
+            })
+        });
+
+        const data = await response.json();
+
+        document.getElementById("loader").style.display = "none";
+        document.getElementById("answerSection").style.display = "block";
+
+        document.getElementById("answerText").innerHTML = data.answer;
+
+    } catch (error) {
+        document.getElementById("loader").style.display = "none";
+        alert("Backend not running ❌");
+    }
+}
+</script>
+
+</body>
+</html>

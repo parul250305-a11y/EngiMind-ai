@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EngiMind AI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    color:white;
+}
+
+/* NAVBAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:25px 8%;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:700;
+}
+
+.logo span{
+    color:#38bdf8;
+}
+
+.nav-links{
+    list-style:none;
+    display:flex;
+    gap:40px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#cbd5e1;
+}
+
+.nav-btn{
+    padding:10px 22px;
+    border-radius:30px;
+    border:none;
+    background:#38bdf8;
+    color:#0f172a;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.nav-btn:active{
+    transform:scale(0.95);
+}
+
+/* HERO */
+.hero{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:120px 8%;
+    gap:60px;
+}
+
+.hero-left h1{
+    font-size:52px;
+    margin-bottom:30px;
+}
+
+.hero-left span{
+    color:#38bdf8;
+}
+
+.hero-left p{
+    font-size:18px;
+    color:#cbd5e1;
+    margin-bottom:40px;
+    line-height:1.8;
+    max-width:500px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:20px;
+}
+
+button{
+    padding:14px 32px;
+    border-radius:30px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+    border:none;
+}
+
+.primary-btn{
+    background:#38bdf8;
+    color:#0f172a;
+}
+
+.secondary-btn{
+    background:transparent;
+    border:1px solid #38bdf8;
+    color:#38bdf8;
+}
+
+button:hover{
+    opacity:0.8;
+}
+
+button:active{
+    transform:scale(0.93);
+}
+
+/* SECTION COMMON */
+.section{
+    padding:120px 8%;
+    text-align:center;
+}
+
+.section h2{
+    font-size:40px;
+    margin-bottom:60px;
+}
+
+/* FEATURES */
+.features-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:40px;
+}
+
+.feature-card{
+    background:#1e293b;
+    padding:40px;
+    border-radius:20px;
+    transition:0.3s;
+}
+
+.feature-card:hover{
+    transform:translateY(-10px);
+}
+
+.feature-icon{
+    font-size:40px;
+    margin-bottom:20px;
+}
+
+/* HOW IT WORKS */
+.steps{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    flex-wrap:wrap;
+}
+
+.step{
+    background:#1e293b;
+    padding:40px;
+    border-radius:20px;
+    width:250px;
+}
+
+/* CTA */
+.cta{
+    background:#38bdf8;
+    color:#0f172a;
+    padding:80px 8%;
+    text-align:center;
+}
+
+.cta button{
+    background:#0f172a;
+    color:white;
+    margin-top:30px;
+}
+
+/* FOOTER */
+footer{
+    background:#0f172a;
+    padding:40px 8%;
+    text-align:center;
+}
+
+footer a{
+    color:#38bdf8;
+    text-decoration:none;
+    margin:0 15px;
+}
+
+/* RESPONSIVE */
+@media(max-width:992px){
+    .hero{
+        flex-direction:column;
+        text-align:center;
+    }
+    .hero-buttons{
+        justify-content:center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">EngiMind <span>AI</span></div>
+
+    <ul class="nav-links">
+        <li><a href="upload.html">Upload</a></li>
+        <li><a href="ask.html">Ask AI</a></li>
+        <li><a href="exam.html">Exam Generator</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="database.html">Database</a></li>
+
+    </ul>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="hero-left">
+        <h1>Your <span>AI Study Partner</span> for Engineering Students</h1>
+
+        <p>
+        Upload notes, ask questions and generate exam-ready answers instantly 
+        using AI-powered assistance designed for B.Tech students.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="upload.html">
+                <button class="primary-btn">Try Now Uploading Notes</button>
+            </a>
+        </div>
+
+    </div>
+</section>
+<!-- FEATURES -->
+<section class="section" id="features">
+    <h2>Features</h2>
+    <div class="features-container">
+        <div class="feature-card">
+            <div class="feature-icon">📄</div>
+            <h3>Smart Summaries</h3>
+            <p>Convert long engineering notes into short, clear and exam-ready summaries.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">❓</div>
+            <h3>Ask Subject Questions</h3>
+            <p>Ask doubts from any subject and get instant AI-generated explanations.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📝</div>
+            <h3>Exam Question Generator</h3>
+            <p>Generate important 2, 5 and 10 mark questions automatically.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📚</div>
+            <h3>Multi-Subject Support</h3>
+            <p>Supports Mechanical, AI, Robotics, CSE and many more branches.</p>
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+    <h2>How It Works</h2>
+    <div class="steps">
+        <div class="step">
+            <h3>Step 1</h3>
+            <p>Upload Notes</p>
+        </div>
+
+        <div class="step">
+            <h3>Step 2</h3>
+            <p>AI Analyzes</p>
+        </div>
+
+        <div class="step">
+            <h3>Step 3</h3>
+            <p>Get Smart Output</p>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <h2>Start Studying Smarter 🚀 By Get the Exam ready Questions </h2>
+    <button onclick="window.location.href='exam.html'">
+    Start Studying Smarter 🚀
+</button></section>
+
+<!-- FOOTER -->
+<footer id="contact">
+    <p>© 2026 EngiMind AI</p>
+    <br>
+    <a href="about.html" class="cta-btn">About EngiMind AI</a>
+    <a href="#">Contact : 9999888822</a>
+    <a href="#">GitHub</a>
+    <a href="#">LinkedIn</a>
+</footer>
+
+</body>
+</html>
