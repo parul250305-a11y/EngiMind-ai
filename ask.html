@@ -233,7 +233,7 @@ async function askAI(){
     document.getElementById("answerSection").style.display = "none";
 
     try {
-        const response = await fetch("http://127.0.0.1:5000/ask", {
+        const response = await fetch("https://engimind-ai.onrender.com/ask", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
